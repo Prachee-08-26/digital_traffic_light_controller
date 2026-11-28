@@ -7,9 +7,9 @@ app = Flask(__name__)
 
 # Simulation timings, in seconds
 PHASES = [
-    ("red", 5),
-    ("green", 5),
-    ("yellow", 2),
+    ("red", 25),
+    ("yellow", 3),
+    ("green", 25),
 ]
 CYCLE_LENGTH = sum(duration for _, duration in PHASES)
 START_TIME = time.monotonic()
