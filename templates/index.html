@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traffic Light Simulator</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      background: #f2f2f2;
+      padding: 2rem;
+    }
+
+    .signal {
+      width: 120px;
+      margin: 1.5rem auto;
+      padding: 14px;
+      background: #222;
+      border-radius: 24px;
+    }
+
+    .light {
+      width: 80px;
+      height: 80px;
+      margin: 12px auto;
+      border-radius: 50%;
+      background: #555;
+      opacity: 0.3;
+    }
+
+    .light.on {
+      opacity: 1;
+    }
+
+    #red.on { background: #f33; }
+    #yellow.on { background: #ffd633; }
+    #green.on { background: #28c840; }
+  </style>
+</head>
+<body>
+  <h1>Traffic Light Simulator</h1>
+  <p>Simulation only</p>
+
+  <div class="signal" aria-label="Simulated traffic light">
+    <div class="light" id="red"></div>
+    <div class="light" id="yellow"></div>
+    <div class="light" id="green"></div>
+  </div>
+
+  <p id="status">Loading…</p>
+
+  <script>
+    async function updateLight() {
+      try {
+        const response = await fetch("/api/state");
+        const state = await response.json();
+
+        for (const color of ["red", "yellow", "green"]) {
+          document.getElementById(color).classList.toggle(
+            "on",
+            color === state.color
+          );
+        }
+
+        document.getElementById("status").textContent =
+          `${state.color.toUpperCase()} — ${state.seconds_remaining}s remaining`;
+      } catch {
+        document.getElementById("status").textContent =
+          "Could not connect to the server.";
+      }
+    }
+
+    updateLight();
+    setInterval(updateLight, 500);
+  </script>
+</body>
+</html>
